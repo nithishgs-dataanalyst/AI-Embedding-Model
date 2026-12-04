@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean semantic-search interface prototype for exploring text similarity.">
+  <title>AI Embedding Model | Semantic Search</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0b14;--panel:#141421;--panel2:#1b1b2b;--line:#292940;--text:#f4f2ff;--muted:#a5a2bd;--purple:#a78bfa;--pink:#e879f9;--green:#5eead4}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#29204c 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1120px;margin:auto;padding:32px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:58px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));color:#171323;font-size:20px}.pill{border:1px solid #3b3459;border-radius:99px;padding:6px 12px;color:#d8cbff;font-size:12px;background:#211a35}
+    .hero{text-align:center;max-width:760px;margin:0 auto 38px}.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-2px;margin:14px 0}.gradient{background:linear-gradient(90deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:620px}
+    .searchbox{max-width:820px;margin:28px auto 14px;background:rgba(20,20,33,.9);border:1px solid #40365e;border-radius:18px;padding:10px;display:flex;gap:10px;box-shadow:0 18px 70px #0005}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:12px}.searchbox input::placeholder{color:#77738f}.searchbox button,.sample{border:0;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#e879f9);color:#171323;font-weight:800;padding:0 22px;cursor:pointer}.searchbox button:hover{filter:brightness(1.1)}.hint{text-align:center;color:#77738f;font-size:12px}
+    .samples{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 38px}.sample{background:#211d33;border:1px solid #38304f;color:#d9ceff;padding:7px 12px;font-size:12px;font-weight:600}
+    .grid{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}.card{background:linear-gradient(145deg,#171725,#11111c);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 20px}.result{padding:16px 0;border-top:1px solid var(--line)}.result:first-of-type{border-top:0}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.result h3{font-size:14px;margin:0 0 5px}.result p{color:var(--muted);font-size:13px;margin:0}.score{font-size:12px;color:#d9caff;white-space:nowrap}.bar{height:6px;background:#2a283b;border-radius:9px;margin-top:12px;overflow:hidden}.bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#e879f9)}
+    .stat{padding:15px 0;border-top:1px solid var(--line)}.stat:first-of-type{border:0}.stat strong{display:block;font-size:23px;letter-spacing:-.5px}.stat span{color:var(--muted);font-size:12px}.note{margin-top:18px;padding:13px 14px;border-radius:12px;background:#201a31;border:1px solid #39304f;color:#cfc3f6;font-size:12px}.empty{text-align:center;color:var(--muted);padding:38px 10px}.footer{text-align:center;color:#77738f;font-size:12px;margin-top:35px}
+    @media(max-width:720px){.top{margin-bottom:38px}.grid{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{padding:13px}.hero h1{letter-spacing:-1px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand"><div class="logo">✳</div><span>Embedding Lab</span></div><span class="pill">PROJECT PROTOTYPE</span></header>
+    <section class="hero">
+      <div class="eyebrow">AI • NLP • Text Similarity</div>
+      <h1>Find meaning beyond <span class="gradient">keywords.</span></h1>
+      <p>Explore a simple text-search interface designed as a starting point for an AI embedding and semantic search project.</p>
+    </section>
+    <section>
+      <form class="searchbox" id="searchForm"><input id="query" aria-label="Search query" placeholder="Try: How can I improve my programming skills?" autocomplete="off"><button type="submit">Search text ↗</button></form>
+      <div class="hint">Enter a sentence or choose a sample query</div>
+      <div class="samples"><button class="sample" type="button">Python programming</button><button class="sample" type="button">Machine learning basics</button><button class="sample" type="button">Data analysis with SQL</button></div>
+    </section>
+    <section class="grid">
+      <div class="card"><h2>Search results</h2><p class="sub" id="resultCaption">Example text matches will appear here</p><div id="results"><div class="empty">Type a query above to explore the demo.</div></div></div>
+      <aside class="card"><h2>Project overview</h2><p class="sub">Current prototype information</p>
+        <div class="stat"><strong>384</strong><span>Planned embedding dimensions (all-MiniLM-L6-v2)</span></div>
+        <div class="stat"><strong>5</strong><span>Example text records in this demo</span></div>
+        <div class="stat"><strong>Web UI</strong><span>HTML, CSS and JavaScript</span></div>
+        <div class="note"><b>Prototype note</b><br>This published static demo uses simple keyword-overlap scoring. It does not yet load a Sentence Transformers model or calculate real vector cosine similarity.</div>
+      </aside>
+    </section>
+    <footer class="footer">Built as an AI Embedding Model / Semantic Search project prototype.</footer>
+  </main>
+<script>
+const records=[
+ {title:"Python for Beginners",text:"Learn Python programming fundamentals, variables, loops, functions and problem solving.",tags:["python","programming","beginner","coding","functions","loops"]},
+ {title:"Introduction to Machine Learning",text:"Understand machine learning concepts, supervised learning, model training and prediction.",tags:["machine","learning","ml","model","training","prediction","ai"]},
+ {title:"Data Analysis with SQL",text:"Use SQL queries to retrieve, filter, group and analyse structured data from databases.",tags:["data","analysis","sql","database","queries","analytics"]},
+ {title:"Natural Language Processing",text:"Explore text processing, tokenization, language models and semantic representations.",tags:["nlp","text","language","tokenization","semantic","embedding"]},
+ {title:"Deep Learning Fundamentals",text:"Study neural networks, layers, training processes and deep learning applications.",tags:["deep","learning","neural","network","training","ai"]}
+];
+const form=document.getElementById("searchForm"),input=document.getElementById("query"),results=document.getElementById("results"),caption=document.getElementById("resultCaption");
+function search(q){
+ const terms=q.toLowerCase().match(/[a-z0-9]+/g)||[];
+ if(!terms.length){results.innerHTML='<div class="empty">Please enter a search sentence.</div>';caption.textContent="Waiting for a search query";return;}
+ const ranked=records.map(r=>{const hay=(r.title+" "+r.text+" "+r.tags.join(" ")).toLowerCase();const matched=terms.filter(t=>hay.includes(t));return {...r,score:Math.round(matched.length/terms.length*100),matched};}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+ caption.textContent="Showing "+ranked.length+" keyword-based matches for: “"+q+"”";
+ if(!ranked.length){results.innerHTML='<div class="empty">No keyword matches found. Try Python, data, machine learning or text.</div>';return;}
+ results.innerHTML=ranked.map(r=>'<article class="result"><div class="result-head"><div><h3>'+r.title+'</h3><p>'+r.text+'</p></div><span class="score">'+r.score+'% match</span></div><div class="bar"><span style="width:'+r.score+'%"></span></div></article>').join("");
+}
+form.addEventListener("submit",e=>{e.preventDefault();search(input.value.trim());});
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{input.value=b.textContent;search(input.value);}));
+</script>
+</body>
+</html>
